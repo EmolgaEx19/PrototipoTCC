@@ -187,5 +187,13 @@ public class GameManager : MonoBehaviour
         OnOutfitChanged?.Invoke();
     }
 
+    public void ResetCoins()
+    {
+        totalCoins = 0;
 
+        PlayerPrefs.DeleteKey(COINS_KEY);
+        PlayerPrefs.Save();
+
+        OnCoinsChanged?.Invoke();
+    }
 }

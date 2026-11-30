@@ -31,6 +31,9 @@ public class ObstacleScript : MonoBehaviour
             {
                 player.TakeDamage(GetDamage());
             }
+
+            if(player.isAlive)
+                Destroy(gameObject);
         }
 
         if (collision.gameObject.CompareTag("Destroyer"))

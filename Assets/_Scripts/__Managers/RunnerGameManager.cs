@@ -90,7 +90,7 @@ public class RunnerGameManager : MonoBehaviour
 
         if (itemBoxCoins > 0)
         {
-            boxCoinsText.text = $"+{finalReward - collectedCoins}";
+            boxCoinsText.text = $"+{finalReward - rewardedCoins}";
         }
 
         totalCoinsText.text = $"{finalReward.ToString()}$";
