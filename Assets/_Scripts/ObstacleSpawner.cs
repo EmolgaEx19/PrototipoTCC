@@ -26,6 +26,10 @@ public class ObstacleSpawner : MonoBehaviour
         public float verticalOffset = 0f;
     }
 
+    [Header("Spawn Coordinator")]
+    [SerializeField] private SpawnCoordinator spawnCoordinator;
+    private SpawnElement pendingElement;
+
     [SerializeField] private SpawnElement[] spawnElements;
 
     [Header("Configurações do Spawn")]
@@ -68,8 +72,16 @@ public class ObstacleSpawner : MonoBehaviour
 
         if (spawnTimer <= 0f)
         {
-            ResetSpawnTimer();
-            SpawnObstacle();  
+            bool spawned = TrySpawnObject();
+
+            if (spawned)
+            {
+                ResetSpawnTimer();
+            }
+            else
+            {
+                spawnTimer = spawnCoordinator.GetRetryInterval();
+            }
         }
     }
 
@@ -104,35 +116,65 @@ public class ObstacleSpawner : MonoBehaviour
 
         if (showSpawnLogs)
         {
-            /*Debug.Log(
+            Debug.Log(
                 $"[{name}] Multiplicador de Sorte: " +
                 luckMultiplier.ToString("0.##")
-            );*/
+            );
         }
     }
 
 
-    private void SpawnObstacle()
+
+    private bool TrySpawnObject()
     {
+
         if (spawnElements == null ||
             spawnElements.Length == 0 ||
             spawnPoint == null)
         {
-            return;
+            pendingElement = null;
+            return true;
         }
 
-        SpawnElement selectedElement = ChoosePrefabByWeight();
+        // Sorteia apenas se não houver um objeto aguardando
+        if (pendingElement == null)
+        {
+            pendingElement = ChoosePrefabByWeight();
 
-        if (selectedElement == null)
-            return;
+            if (pendingElement == null)
+            {
+                return true;
+            }
+        }
 
-        // Calcula a posição final considerando o offset
-        Vector3 spawnPosition = spawnPoint.position +
-            Vector3.up * selectedElement.verticalOffset;
+        if (pendingElement == null)
+            return true;
 
-        // Instancia o objeto
-        Instantiate(
-            selectedElement.prefab,
+        bool isDangerous = pendingElement.type == SpawnType.Obstacle;
+
+        // Verifica se o coordenador autoriza a geração
+        if (spawnCoordinator != null)
+        {
+            if (!spawnCoordinator.CanSpawn(isDangerous))
+            {
+                return false;
+            }
+        }
+
+        // Mantém o verticalOffset do objeto
+        Vector3 spawnPosition =
+            spawnPoint.position +
+            Vector3.up * pendingElement.verticalOffset;
+
+
+        if (pendingElement.prefab == null)
+        {
+            pendingElement = null;
+            return true;
+        }
+
+        GameObject spawnedObject = Instantiate(
+            pendingElement.prefab,
             spawnPosition,
             Quaternion.identity
         );
@@ -140,13 +182,20 @@ public class ObstacleSpawner : MonoBehaviour
         if (showSpawnLogs)
         {
             Debug.Log(
-                $"[{name}] Spawnou: {selectedElement.prefab.name} | " +
-                $"Offset Y: {selectedElement.verticalOffset}"
+                $"[{name}] Spawnou: {pendingElement.prefab.name}"
             );
         }
+
+        if (spawnCoordinator != null)
+        {
+            spawnCoordinator.RegisterSpawn(isDangerous);
+        }
+
+        // Limpa a seleção para o próximo sorteio
+        pendingElement = null;
+
+        return true;
     }
-
-
 
     private SpawnElement ChoosePrefabByWeight()
     {
