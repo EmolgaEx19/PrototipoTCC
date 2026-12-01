@@ -22,6 +22,8 @@ public class ObstacleSpawner : MonoBehaviour
         [Header("Pesos para Spawn")]
         [Min(0f)] public float initialWeight = 1f;
         [Min(0f)] public float finalWeight = 1f;
+
+        public float verticalOffset = 0f;
     }
 
     [SerializeField] private SpawnElement[] spawnElements;
@@ -109,6 +111,7 @@ public class ObstacleSpawner : MonoBehaviour
         }
     }
 
+
     private void SpawnObstacle()
     {
         if (spawnElements == null ||
@@ -118,34 +121,37 @@ public class ObstacleSpawner : MonoBehaviour
             return;
         }
 
-        // Seleciona um Prefab com base nos pesos.
-        GameObject selectedPrefab = ChoosePrefabByWeight();
+        SpawnElement selectedElement = ChoosePrefabByWeight();
 
-        if (selectedPrefab == null)
+        if (selectedElement == null)
             return;
 
-        // Instancia o elemento selecionado.
-        /*GameObject newObstacle = */
+        // Calcula a posição final considerando o offset
+        Vector3 spawnPosition = spawnPoint.position +
+            Vector3.up * selectedElement.verticalOffset;
+
+        // Instancia o objeto
         Instantiate(
-            selectedPrefab,
-            spawnPoint.position,
+            selectedElement.prefab,
+            spawnPosition,
             Quaternion.identity
         );
 
         if (showSpawnLogs)
         {
-            /*Debug.Log(
-                $"[{name}] Spawnou: {selectedPrefab.name}" +
-                $"Progressão: {spawnProgress:P0}"
-            );*/
+            Debug.Log(
+                $"[{name}] Spawnou: {selectedElement.prefab.name} | " +
+                $"Offset Y: {selectedElement.verticalOffset}"
+            );
         }
     }
 
-    private GameObject ChoosePrefabByWeight()
+
+
+    private SpawnElement ChoosePrefabByWeight()
     {
         float totalWeight = 0f;
 
-        // Calcula a soma dos pesos disponíveis.
         foreach (SpawnElement element in spawnElements)
         {
             totalWeight += GetEffectiveWeight(element);
@@ -154,13 +160,11 @@ public class ObstacleSpawner : MonoBehaviour
         if (totalWeight <= 0f)
             return null;
 
-        // Sorteia um valor entre 0 e o peso total.
         float randomValue = Random.Range(0f, totalWeight);
 
         float currentWeight = 0f;
-        GameObject lastValidPrefab = null;
+        SpawnElement lastValidElement = null;
 
-        // Identifica o elemento correspondente.
         foreach (SpawnElement element in spawnElements)
         {
             float weight = GetEffectiveWeight(element);
@@ -169,16 +173,17 @@ public class ObstacleSpawner : MonoBehaviour
                 continue;
 
             currentWeight += weight;
-            lastValidPrefab = element.prefab;
+            lastValidElement = element;
 
             if (randomValue < currentWeight)
             {
-                return element.prefab;
+                return element;
             }
         }
 
-        return lastValidPrefab;
+        return lastValidElement;
     }
+ 
 
     // Centraliza o cálculo dos pesos.
     // Futuramente receberá os bônus das roupas.

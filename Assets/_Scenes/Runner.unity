@@ -1733,9 +1733,41 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ground1: {fileID: 1408451198}
   ground2: {fileID: 1308930275}
-  groundSpeed: 5
+  groundSpeed: 3
   speedIncreaseRate: 1
-  maxSpeed: 30
+  maxSpeed: 3
+--- !u!1 &527953991
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 527953992}
+  m_Layer: 0
+  m_Name: _Test
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &527953992
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 527953991}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4.67769, y: -3.2783654, z: 2204.9119}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1715118421}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &576049250
 GameObject:
   m_ObjectHideFlags: 0
@@ -2124,7 +2156,7 @@ Transform:
   m_GameObject: {fileID: 659428619}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 15, y: -5, z: 0}
+  m_LocalPosition: {x: 0, y: -5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2145,28 +2177,34 @@ MonoBehaviour:
   spawnElements:
   - prefab: {fileID: 7861645944851645048, guid: efb1f3ab724bc8240919bbe87f93a13b, type: 3}
     type: 0
-    initialWeight: 1
-    finalWeight: 1
+    initialWeight: 35
+    finalWeight: 19
+    verticalOffset: 0
   - prefab: {fileID: 7403796690914893222, guid: 5b86faf636ed0324abac32f1a4876407, type: 3}
     type: 0
-    initialWeight: 1
-    finalWeight: 1
+    initialWeight: 20
+    finalWeight: 40
+    verticalOffset: 0
   - prefab: {fileID: 5877328157561011405, guid: 5c7bb257a7937684e9d5d5a8b31ccfb1, type: 3}
     type: 0
-    initialWeight: 1
-    finalWeight: 1
+    initialWeight: 2500
+    finalWeight: 1500
+    verticalOffset: 0
   - prefab: {fileID: 4594877038855479125, guid: a830d715a3b24ae448e5b30a2c26cf2a, type: 3}
     type: 1
-    initialWeight: 1
-    finalWeight: 1
+    initialWeight: 50
+    finalWeight: 50
+    verticalOffset: 1.5
   - prefab: {fileID: 5021383415430910528, guid: bbb4ac0f92fcc1b43bfbda9b1f7a2c0d, type: 3}
     type: 2
-    initialWeight: 1
-    finalWeight: 1
+    initialWeight: 15
+    finalWeight: 20
+    verticalOffset: 0.5
   - prefab: {fileID: 1997320754049566040, guid: 00b5f0605040d1544b959d119b1f07a3, type: 3}
     type: 3
-    initialWeight: 1
+    initialWeight: 0.1
     finalWeight: 1
+    verticalOffset: 0
   spawnPoint: {fileID: 659428620}
   initialSpawnDelay: 2
   minSpawnInterval: 2
@@ -2923,7 +2961,7 @@ Transform:
   m_GameObject: {fileID: 951262330}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 15, y: 3, z: 0}
+  m_LocalPosition: {x: 0, y: 3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2944,28 +2982,34 @@ MonoBehaviour:
   spawnElements:
   - prefab: {fileID: 7861645944851645048, guid: efb1f3ab724bc8240919bbe87f93a13b, type: 3}
     type: 0
-    initialWeight: 1
-    finalWeight: 1
+    initialWeight: 20
+    finalWeight: 15
+    verticalOffset: 0
   - prefab: {fileID: 7403796690914893222, guid: 5b86faf636ed0324abac32f1a4876407, type: 3}
     type: 0
-    initialWeight: 1
-    finalWeight: 1
+    initialWeight: 30
+    finalWeight: 45
+    verticalOffset: 0
   - prefab: {fileID: 5877328157561011405, guid: 5c7bb257a7937684e9d5d5a8b31ccfb1, type: 3}
     type: 0
-    initialWeight: 1
-    finalWeight: 1
+    initialWeight: 20
+    finalWeight: 15
+    verticalOffset: 0
   - prefab: {fileID: 4594877038855479125, guid: a830d715a3b24ae448e5b30a2c26cf2a, type: 3}
     type: 1
-    initialWeight: 1
-    finalWeight: 1
+    initialWeight: 10
+    finalWeight: 10
+    verticalOffset: 1
   - prefab: {fileID: 5021383415430910528, guid: bbb4ac0f92fcc1b43bfbda9b1f7a2c0d, type: 3}
     type: 2
-    initialWeight: 1
-    finalWeight: 1
+    initialWeight: 20
+    finalWeight: 10
+    verticalOffset: 0
   - prefab: {fileID: 1997320754049566040, guid: 00b5f0605040d1544b959d119b1f07a3, type: 3}
     type: 3
-    initialWeight: 1
-    finalWeight: 1
+    initialWeight: 0.3
+    finalWeight: 5
+    verticalOffset: 0
   spawnPoint: {fileID: 951262331}
   initialSpawnDelay: 6
   minSpawnInterval: 2
@@ -3266,7 +3310,7 @@ Transform:
   m_GameObject: {fileID: 1025141935}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10.212103, y: -4.427359, z: 1.9051237}
+  m_LocalPosition: {x: 25, y: -5, z: 1.9051237}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4861,7 +4905,7 @@ Transform:
   m_GameObject: {fileID: 1583556418}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 15, y: -1, z: 0}
+  m_LocalPosition: {x: 0, y: -1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4882,28 +4926,34 @@ MonoBehaviour:
   spawnElements:
   - prefab: {fileID: 7861645944851645048, guid: efb1f3ab724bc8240919bbe87f93a13b, type: 3}
     type: 0
-    initialWeight: 1
-    finalWeight: 1
+    initialWeight: 25
+    finalWeight: 10
+    verticalOffset: 0
   - prefab: {fileID: 7403796690914893222, guid: 5b86faf636ed0324abac32f1a4876407, type: 3}
     type: 0
-    initialWeight: 1
-    finalWeight: 1
+    initialWeight: 25
+    finalWeight: 40
+    verticalOffset: 0
   - prefab: {fileID: 5877328157561011405, guid: 5c7bb257a7937684e9d5d5a8b31ccfb1, type: 3}
     type: 0
-    initialWeight: 1
-    finalWeight: 1
+    initialWeight: 200
+    finalWeight: 250
+    verticalOffset: 0
   - prefab: {fileID: 4594877038855479125, guid: a830d715a3b24ae448e5b30a2c26cf2a, type: 3}
     type: 1
-    initialWeight: 1
-    finalWeight: 1
+    initialWeight: 150
+    finalWeight: 150
+    verticalOffset: 1
   - prefab: {fileID: 5021383415430910528, guid: bbb4ac0f92fcc1b43bfbda9b1f7a2c0d, type: 3}
     type: 2
-    initialWeight: 1
-    finalWeight: 1
+    initialWeight: 15
+    finalWeight: 19
+    verticalOffset: 0
   - prefab: {fileID: 1997320754049566040, guid: 00b5f0605040d1544b959d119b1f07a3, type: 3}
     type: 3
-    initialWeight: 1
+    initialWeight: 0.15
     finalWeight: 1
+    verticalOffset: 0
   spawnPoint: {fileID: 1583556419}
   initialSpawnDelay: 4
   minSpawnInterval: 2
@@ -5039,6 +5089,51 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 81726a7c2f45d704db41c2e22440e467, type: 2}
   - {fileID: 11400000, guid: ba2f000f59b219a4cbcbf32b5e654ecf, type: 2}
   fallbackCoins: 50
+--- !u!1 &1715118420
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1715118421}
+  - component: {fileID: 1715118422}
+  m_Layer: 0
+  m_Name: TimeTick
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1715118421
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1715118420}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 527953992}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1715118422
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1715118420}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 800462d36f9296f47b2e98209accfc26, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  timeTick: 1
 --- !u!1 &1722950330
 GameObject:
   m_ObjectHideFlags: 0
@@ -6231,3 +6326,4 @@ SceneRoots:
   - {fileID: 619778925}
   - {fileID: 806484548}
   - {fileID: 605913970}
+  - {fileID: 527953992}

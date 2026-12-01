@@ -5,6 +5,7 @@ public class BoxDamage : MonoBehaviour
 {
     [Header("Damage Settings")]
     [SerializeField] private int damage = 25;
+    [SerializeField] private PlatformScript platformScript;
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -14,15 +15,13 @@ public class BoxDamage : MonoBehaviour
         PlayerController player =
             collision.GetComponent<PlayerController>();
 
-        Rigidbody2D rbPlayer =
-            collision.attachedRigidbody;
-
-        if (rbPlayer.velocity.y <= 0)
+        if (platformScript.ReturnLanded() == true)
             return;
 
         if (player != null)
         {
             player.TakeDamage(damage);
+            Destroy(gameObject);
         }
     }
 }
