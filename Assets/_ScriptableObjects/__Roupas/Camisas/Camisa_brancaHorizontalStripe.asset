@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 05464be50eae6424caa43f4a0b0c1b43, type: 3}
-  m_Name: Camisa_brancaComprida
+  m_Name: Camisa_brancaHorizontalStripe
   m_EditorClassIdentifier: 
   clothName: Camisa Branca Listra Horizontal
   itemID: shirt_03
@@ -18,8 +18,8 @@ MonoBehaviour:
   rarity: 1
   price: 15
   isLocked: 1
-  icon: {fileID: 21300000, guid: d8e110155d05f3042843503bf2887a7e, type: 3}
-  characterSprite: {fileID: 21300000, guid: d8e110155d05f3042843503bf2887a7e, type: 3}
+  icon: {fileID: 21300000, guid: 7a535dcf25a5069409fa89b7c57aebbe, type: 3}
+  characterSprite: {fileID: 21300000, guid: 7a535dcf25a5069409fa89b7c57aebbe, type: 3}
   speedBonus: 10
   luckBonus: 5
   healthBonus: 0

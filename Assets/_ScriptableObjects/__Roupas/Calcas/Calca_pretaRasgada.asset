@@ -15,14 +15,14 @@ MonoBehaviour:
   clothName: "Cal\xE7a Preta Rasgada"
   itemID: pant_02
   type: 1
-  rarity: 0
+  rarity: 1
   price: 10
   isLocked: 1
   icon: {fileID: 21300000, guid: a1de5acfb1477dd43807eb63772fa7e7, type: 3}
   characterSprite: {fileID: 21300000, guid: a1de5acfb1477dd43807eb63772fa7e7, type: 3}
   speedBonus: 5
   luckBonus: 10
-  healthBonus: 10
+  healthBonus: 5
   themeBonuses:
   - theme: {fileID: 11400000, guid: ec3578fce37d3f045afa96f8768c1249, type: 2}
     matchLevel: 1

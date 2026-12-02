@@ -18,8 +18,8 @@ MonoBehaviour:
   rarity: 2
   price: 25
   isLocked: 1
-  icon: {fileID: 21300000, guid: deb11122b6d0ffc43ba376bd9d9f8bd4, type: 3}
-  characterSprite: {fileID: 21300000, guid: deb11122b6d0ffc43ba376bd9d9f8bd4, type: 3}
+  icon: {fileID: 21300000, guid: 48c2228d678eaa648976f8bb89a0eb72, type: 3}
+  characterSprite: {fileID: 21300000, guid: 48c2228d678eaa648976f8bb89a0eb72, type: 3}
   speedBonus: 5
   luckBonus: 20
   healthBonus: 10
