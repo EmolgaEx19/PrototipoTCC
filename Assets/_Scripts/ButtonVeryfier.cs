@@ -6,6 +6,10 @@ using UnityEngine.Events;
 
 public class ButtonVeryfier : MonoBehaviour
 {
+
+    [Header("Interface do Guarda-roupa")]
+    [SerializeField] private WardrobeUIManager wardrobeUIManager;
+
     [Header("Identificação")]
     //public string itemID;
     public ClothingData clothingData;
@@ -82,6 +86,11 @@ public class ButtonVeryfier : MonoBehaviour
 
         // Registra a roupa equipada no GameManager
         GameManager.Instance.EquipClothing(clothingData);
+
+        if (wardrobeUIManager != null)
+        {
+            wardrobeUIManager.SelectCategory(clothingData.type);
+        }
 
         // Executa as ações de seleção
         onClothingSelected?.Invoke();

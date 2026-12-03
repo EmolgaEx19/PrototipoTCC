@@ -5,36 +5,48 @@ public class CategoryManager : MonoBehaviour
 {
     [Header("Painéis das categorias")]
     public GameObject panelCorpo;
-    public GameObject panelSapato;
-    //public GameObject panelCabelo;
+    public GameObject panelCalca;
+    public GameObject panelTenis;
+
+    [Header("Interface do Guarda-roupa")]
+    [SerializeField] private WardrobeUIManager wardrobeUIManager;
 
     private void Start()
     {
-        ShowCorpo();
+        ShowCamisa();
     }
 
-    public void ShowCorpo()
+    public void ShowCamisa()
     {
         HideAll();
         panelCorpo.SetActive(true);
+
+        if (wardrobeUIManager != null)
+            wardrobeUIManager.SelectCategory(ClothingType.Camiseta);
     }
 
-    public void ShowSapato()
+    public void ShowCalca()
     {
         HideAll();
-        panelSapato.SetActive(true);
+        panelCalca.SetActive(true);
+
+        if (wardrobeUIManager != null)
+            wardrobeUIManager.SelectCategory(ClothingType.Calca);
     }
 
-    /*public void ShowCabelo()
+    public void ShowTenis()
     {
         HideAll();
-        panelCabelo.SetActive(true);
-    }*/
+        panelTenis.SetActive(true);
+
+        if(wardrobeUIManager != null)
+            wardrobeUIManager.SelectCategory(ClothingType.Tenis);
+    }
 
     private void HideAll()
     {
         panelCorpo.SetActive(false);
-        panelSapato.SetActive(false);
-        //panelCabelo.SetActive(false);
+        panelCalca.SetActive(false);
+        panelTenis.SetActive(false);
     }
 }

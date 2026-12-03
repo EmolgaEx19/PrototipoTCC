@@ -8,6 +8,7 @@ public class GameManager : MonoBehaviour
 
     [Header("Look do jogador")]
     public Sprite selectedBody;
+    public Sprite selectedPants;
     public Sprite selectedShoes;
 
     [Header("Coins Settings")]
@@ -175,6 +176,7 @@ public class GameManager : MonoBehaviour
     {
         // Limpa os sprites selecionados
         selectedBody = null;
+        selectedPants = null;
         selectedShoes = null;
 
         // Remove todas as roupas equipadas

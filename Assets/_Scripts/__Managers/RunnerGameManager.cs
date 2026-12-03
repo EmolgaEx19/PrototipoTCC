@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
@@ -19,6 +18,8 @@ public class RunnerGameManager : MonoBehaviour
     [SerializeField] private TMP_Text boxCoinsText;
     [SerializeField] private TMP_Text totalCoinsText;
 
+    [SerializeField] private GameObject rain;
+
     [Header("Reward Settings")]
     [SerializeField] private float coinMultiplier = 1f;
 
@@ -28,6 +29,7 @@ public class RunnerGameManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         gameOverPanel.SetActive(false);
+        rain.SetActive(true);
     }
 
     private float GetCoinMultiplier()
